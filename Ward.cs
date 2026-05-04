@@ -11,14 +11,15 @@
             MaxBedCapacity = 20;
         }
 
-        public Ward()
+        private Ward()
         {
             beds = new List<Bed>();
         }
 
-        public Ward(string wardNumber) : this() 
+        public Ward(string wardNumber, Bed bed) : this() 
         {
             WardNumber = wardNumber;
+            beds.Add(bed);
         }
 
         public void AddBed(Bed b)

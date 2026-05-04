@@ -37,15 +37,5 @@
             Patient = null;
             IsOccupied = false;
         }
-
-        public bool IsAdmitted(Patient patient)
-        {
-            //if (Hospital.GetPatients == null)
-            //{
-
-            //}
-
-            return true;
-        }
     }
 }

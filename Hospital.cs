@@ -4,18 +4,19 @@
     {
         public string Name { get; set; }
         public static int MaxDoctorLimit { get; private set; }
-        private List<Ward> wards { get; set; }
-        private List<Room> rooms { get; set; }
-        private List<Doctor> doctors { get; set; }
-
-        private List<Patient> patients { get; set; }
+        public static int MaxRoomLimit { get; private set; }
+        private List<Ward> wards;
+        private List<Room> rooms;
+        private List<Doctor> doctors;
+        private List<Patient> patients;
 
         static Hospital()
         {
             MaxDoctorLimit = 200;
+            MaxRoomLimit = 20;
         }
 
-        public Hospital()
+        private Hospital()
         {
             wards = new List<Ward>();
             rooms = new List<Room>();
@@ -23,9 +24,12 @@
             patients = new List<Patient>();
         }
 
-        public Hospital(string name) : this()
+        public Hospital(string name,Ward ward, Room room, Doctor doctor) : this()
         {
             Name = name;
+            wards.Add(ward);
+            rooms.Add(room);
+            doctors.Add(doctor);
         }
 
         public void AddWard(Ward ward)
@@ -40,10 +44,10 @@
 
         public void AddRoom(Room room)
         {
-            //if (rooms.Count >= 20)
-            //{
-            //    throw new Exception("");
-            //}
+            if (rooms.Count >= MaxRoomLimit)
+            {
+                throw new Exception("Maximus Room limit execced!");
+            }
             rooms.Add(room);
         }
 
@@ -60,6 +64,7 @@
             }
 
             doctors.Add(doctor);
+            Console.WriteLine("Doctor assigned successfully!");
         }
 
         public List<Doctor> GetDoctors()
@@ -81,6 +86,8 @@
 
             bed.AddPatient(patient);
             patients.Add(patient);
+
+            Console.WriteLine($"Patient {patient.Name} assigned to Bed {bed.BedNumber}.");
         }
 
         public void AddPatientToRoom(Patient patient, Room room)
@@ -92,6 +99,8 @@
 
             room.AddPatient(patient);
             patients.Add(patient);
+
+            Console.WriteLine($"Patient {patient.Name} assigned to Room {room.RoomNumber}");
         }
 
         public void RemovePatient(Patient patient)
@@ -119,6 +128,8 @@
             }
 
             patients.Remove(patient);
+
+            Console.WriteLine($"Patient {patient.Name} released successfully.");
         }
 
         public void AssignDoctorToPatient(Doctor doctor, Patient patient)
@@ -132,6 +143,8 @@
             }
 
             doctor.AssignPatient(patient);
+
+            Console.WriteLine($"Doctor {doctor.Name} assigned successfully.");
         }
 
         public bool IsAdmitted(Patient patient)
