@@ -1,0 +1,6 @@
+﻿namespace HospitalManagementPractice
+{
+    class MedicalRecord
+    {
+    }
+}
